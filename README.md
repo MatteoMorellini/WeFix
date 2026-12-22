@@ -4,7 +4,7 @@ Matteo Morellini, Francesco Gentile, Davide Talon, Elisa Ricci, Lorenzo Vaquero
 
 University of Trento · Fondazione Bruno Kessler
 
-**Project page:** https://matteomorellini.github.io/WeFix/
+**Project page:** https://matteomorellini.github.io/research/wefix/
 
 ---
 
