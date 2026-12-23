@@ -29,10 +29,7 @@ removes them with one edit to its weights.** It is not told what the bias is. Th
 retraining and adds no work at inference.
 
 <p align="center">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="docs/figures/overview-dark.png">
 <img src="docs/figures/overview.png" width="560" alt="Post-hoc debiasing needs the bias in advance and does not edit CLIP. Interpretability methods edit the weights but also need the bias. WεFix starts from the class names and answers what the bias is, where it sits and why it matters, then edits the weights.">
-</picture>
 </p>
 
 ## How it works
@@ -51,10 +48,7 @@ CLIP uses it as a shortcut. WεFix asks three questions about the shortcut, then
   images, in closed form.
 
 <p align="center">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="docs/figures/method-dark.png">
 <img src="docs/figures/method.png" alt="The seven steps of WεFix: naming the shortcut from class descriptions, locating the attention-head components that read it and push the decision, and resetting the top components to their average.">
-</picture>
 </p>
 
 Steps 1 to 4 name the shortcut, 5 and 6 locate it, and 7 removes it. The paper defines the symbols.
@@ -95,13 +89,17 @@ pools. WεFix+ lowered the gender skew (KL@500) of the results in all six cases.
 
 ## Quick start
 
-**1. Install.** You need Python 3.12 or later and a CUDA GPU. If your GPU driver is old, first install
-the [PyTorch build for your CUDA version][pytorch].
+**1. Install.** You need a CUDA GPU and [uv](https://docs.astral.sh/uv/getting-started/installation/), which
+also provides Python 3.12:
 
 ```bash
 git clone https://github.com/MatteoMorellini/WeFix.git && cd WeFix
-pip install -e .
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install -e . --torch-backend=auto
 ```
+
+The last option picks the PyTorch build that fits your GPU driver. Run it on the machine with the GPU.
 
 **2. Get the weights.** Download `WeFix_weights.tar.gz` (402 MB) from [Google Drive][weights] into the
 repository folder and unpack it:
@@ -154,9 +152,10 @@ model.load_state_dict(torch.load("results/celeba_ViT-B-32_openai/wefix_open_clip
 <details>
 <summary>Exact package versions and archive contents</summary>
 
-- **Exact versions of the paper:** run `pip install -r requirements-paper.txt` before `pip install -e .`.
-- **OpenCLIP:** keep it below version 4, which changed the attention layers that WεFix edits.
-  `pip install -e .` already does this.
+- **Exact versions of the paper:** install with
+  `uv pip install -r requirements-paper.txt -e . --torch-backend=auto`.
+- **OpenCLIP:** keep it below version 4, which changed the attention layers that WεFix edits. The
+  installation already does this.
 - **Archive:** it holds the LoRA adapters of the fine-tuned CelebA and UrbanCars models, the LLM
   descriptions, the directions found by WεFix, the averages used by the edit and the inputs of the
   comparison methods. OpenCLIP downloads the pretrained CLIP weights.
@@ -165,35 +164,57 @@ model.load_state_dict(torch.load("results/celeba_ViT-B-32_openai/wefix_open_clip
 
 </details>
 
-## Your own classes
+## Repository layout
 
-1. Subclass `BaseBenchmark` in `src/wefix/benchmarks/`. Set `fine_tuned = False` to edit a pretrained CLIP.
-2. Add its name to `BENCHMARK` in `src/wefix/_settings.py` and to the registry in
-   `src/wefix/benchmarks/__init__.py`.
-3. Download the reference images and the word list, which WεFix needs for a new benchmark:
-   `bash scripts/download_data.sh cc3m conceptnet`. The word list needs [uv](https://docs.astral.sh/uv/).
-4. Generate the class descriptions with `wefix describe --benchmark NAME`.
-5. Edit and evaluate with `wefix run --benchmark NAME --backbone ViT-B-32/openai`.
-
-<details>
-<summary>Source layout</summary>
+The three stages of the method are three packages: `naming/`, `locating/` and `removing/`.
 
 ```
-src/wefix/
-├── naming/        # stage 1: descriptions, word ranking, attribute directions
-├── locating/      # stage 2: component scores
-├── removing/      # stage 3: rank-one components, mean ablation
-├── clip/          # OpenCLIP and timm image encoders, LoRA adapters
-├── benchmarks/    # Waterbirds, CelebA, UrbanCars
-├── finetuning/    # LoRA fine-tuning that induces the shortcut
-├── evaluation/    # group metrics, budget selection
-├── baselines/     # the nine comparison methods
-├── retrieval/     # face retrieval
-├── studies/       # ablations and supplementary studies
-└── analysis/      # words, component concepts, images, saliency
+WeFix/
+├── src/wefix/           # the Python package behind the `wefix` command
+│   ├── naming/          # stage 1: descriptions, word ranking, attribute directions
+│   ├── locating/        # stage 2: component scores
+│   ├── removing/        # stage 3: rank-one components, mean ablation
+│   ├── clip/            # OpenCLIP and timm image encoders, LoRA adapters
+│   ├── benchmarks/      # Waterbirds, CelebA, UrbanCars
+│   ├── finetuning/      # LoRA fine-tuning that induces the shortcut
+│   ├── evaluation/      # group metrics, budget selection
+│   ├── baselines/       # the nine comparison methods
+│   ├── retrieval/       # face retrieval
+│   ├── studies/         # ablations and supplementary studies
+│   └── analysis/        # words, component concepts, images, saliency
+├── scripts/             # dataset downloads and UrbanCars generation
+├── docs/                # REPRODUCE.md (every table and figure) and DATA.md (datasets)
+├── expected/            # the paper's numbers, to compare with yours
+├── tests/               # unit tests
+├── artifacts/           # the weights archive, unpacked by you
+├── data/                # datasets, downloaded by you
+└── results/             # everything that `wefix` writes
 ```
 
-</details>
+## Use your own dataset
+
+You can also run WεFix on a classification task that is not in the paper, with two classes of your
+choice. You describe the dataset in one Python class, and the `wefix` commands then work on it.
+
+1. **Describe the dataset.** Create a subclass of `BaseBenchmark` in `src/wefix/benchmarks/`, using
+   [`_waterbirds.py`](src/wefix/benchmarks/_waterbirds.py) as a template. It gives the two class names,
+   their subclasses (such as bird species) and the images with their labels. Keep `fine_tuned = False`
+   to edit a pretrained CLIP.
+2. **Register it.** Add its name to `BENCHMARK` in `src/wefix/_settings.py` and the class to
+   `BENCHMARKS` in `src/wefix/benchmarks/__init__.py`.
+3. **Download the reference data.** WεFix needs general images from CC3M and the ConceptNet word list:
+
+   ```bash
+   bash scripts/download_data.sh cc3m conceptnet
+   ```
+
+4. **Run it.** The first command asks an LLM for the class descriptions, and the second edits CLIP and
+   evaluates it. Replace `NAME` with the name you registered:
+
+   ```bash
+   wefix describe --benchmark NAME
+   wefix run --benchmark NAME --backbone ViT-B-32/openai
+   ```
 
 ## Reproducing the paper
 
@@ -240,4 +261,3 @@ third-party material and its licenses, and the [paper][paper] acknowledges our f
 [paper]: https://arxiv.org/abs/2612.18990
 [page]: https://matteomorellini.github.io/research/wefix/
 [weights]: https://drive.google.com/drive/folders/10aBomQZ4cFZfCYqPBuFZ2tYSo9zOrtyQ?usp=sharing
-[pytorch]: https://pytorch.org/get-started/locally/
