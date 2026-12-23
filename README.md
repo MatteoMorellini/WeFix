@@ -1,21 +1,26 @@
-<h1 align="center">WεFix — What, Where, Why: Explainable Weight-Space Debiasing of Vision-Language Models</h1>
+<h1 align="center">WεFix</h1>
 
 <p align="center">
-<a href="https://matteomorellini.github.io">Matteo Morellini</a>,
-<a href="https://frangente.dev">Francesco Gentile</a>,
-<a href="https://scholar.google.com/citations?user=IiMwp7EAAAAJ">Davide Talon</a>,
-<a href="https://scholar.google.com/citations?user=xf1T870AAAAJ">Elisa Ricci</a>,
-<a href="https://scholar.google.com/citations?user=G0ZcGDYAAAAJ">Lorenzo Vaquero</a><br>
-University of Trento · Fondazione Bruno Kessler
+<b>What, Where, Why: Explainable Weight-Space Debiasing of Vision-Language Models</b><br>
+Official code of the paper
+</p>
+
+<p align="center">
+<a href="https://matteomorellini.github.io">Matteo Morellini</a><sup>1</sup>,
+<a href="https://frangente.dev">Francesco Gentile</a><sup>1,2</sup>,
+<a href="https://scholar.google.com/citations?user=IiMwp7EAAAAJ">Davide Talon</a><sup>2</sup>,
+<a href="https://scholar.google.com/citations?user=xf1T870AAAAJ">Elisa Ricci</a><sup>1,2</sup>,
+<a href="https://scholar.google.com/citations?user=G0ZcGDYAAAAJ">Lorenzo Vaquero</a><sup>2</sup><br>
+<sup>1</sup> University of Trento &nbsp;&nbsp; <sup>2</sup> Fondazione Bruno Kessler
 </p>
 
 <div align="center">
 
-[![arXiv 2612.18990](https://img.shields.io/badge/arXiv_2612.18990-b31b1b?style=flat-square&logo=arxiv&logoColor=white)][paper]
-[![Project page](https://img.shields.io/badge/Project_page-4b2f68?style=flat-square)][page]
-[![Weights on Google Drive](https://img.shields.io/badge/Weights-0b57d0?style=flat-square&logo=googledrive&logoColor=white)][weights]
-[![Python 3.12 or later](https://img.shields.io/badge/Python_3.12+-57606a?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
-[![MIT license](https://img.shields.io/badge/MIT_license-57606a?style=flat-square)](LICENSE)
+[![arXiv 2612.18990](https://img.shields.io/badge/arXiv_2612.18990-b44578?logo=arxiv&logoColor=white)][paper]
+[![Project page](https://img.shields.io/badge/Project_page-6b4c9a)][page]
+[![Weights on Google Drive](https://img.shields.io/badge/Weights-2b6cb0?logo=googledrive&logoColor=white)][weights]
+[![Python 3.12 or later](https://img.shields.io/badge/Python_3.12+-1b7f79?logo=python&logoColor=white)](pyproject.toml)
+[![MIT license](https://img.shields.io/badge/MIT_license-946120)](LICENSE)
 
 </div>
 
@@ -24,7 +29,10 @@ removes them with one edit to its weights.** It is not told what the bias is. Th
 retraining and adds no work at inference.
 
 <p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/figures/overview-dark.png">
 <img src="docs/figures/overview.png" width="560" alt="Post-hoc debiasing needs the bias in advance and does not edit CLIP. Interpretability methods edit the weights but also need the bias. WεFix starts from the class names and answers what the bias is, where it sits and why it matters, then edits the weights.">
+</picture>
 </p>
 
 ## How it works
@@ -43,8 +51,13 @@ CLIP uses it as a shortcut. WεFix asks three questions about the shortcut, then
   images, in closed form.
 
 <p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/figures/method-dark.png">
 <img src="docs/figures/method.png" alt="The seven steps of WεFix: naming the shortcut from class descriptions, locating the attention-head components that read it and push the decision, and resetting the top components to their average.">
+</picture>
 </p>
+
+Steps 1 to 4 name the shortcut, 5 and 6 locate it, and 7 removes it. The paper defines the symbols.
 
 WεFix finds the shortcut from class and subclass names alone. **WεFix+** replaces the LLM's scenes
 with unlabeled task images. Both use validation data only to choose how many components
@@ -52,90 +65,82 @@ to edit. The [project page][page] explains each step with interactive figures.
 
 ## Results
 
-We tested each of three benchmarks on nine CLIP backbones, which gives 27 settings. The table shows
-worst-group accuracy (%): the lowest accuracy over the groups defined by class and attribute, such as
-landbirds on water. Bold marks the best result among the methods that are not given the bias.
+Averaged over three benchmarks and nine CLIP backbones, WεFix raises worst-group accuracy from 53.2%
+to 66.7%, and WεFix+ to 68.0%. Overall accuracy also rises, from 82.3% to 85.0% and 85.6%.
 
-| Method | Waterbirds | CelebA | UrbanCars | All 27 settings | Overall accuracy |
-|---|---:|---:|---:|---:|---:|
-| CLIP (unedited) | 45.4 | 63.8 | 50.4 | 53.2 | 82.3 |
-| *Not given the bias* | | | | | |
-| B2T | 48.8 | 66.0 | 51.5 | 55.4 | 82.1 |
-| DIAL+ | 41.4 | 58.3 | 56.7 | 52.1 | 84.0 |
-| RoboShot | 44.0 | 61.0 | 41.8 | 48.9 | 81.2 |
-| TTR | 51.6 | 39.9 | 52.1 | 47.9 | 77.3 |
-| WεFix | **54.5** | 79.0 | 66.7 | 66.7 | 85.0 |
-| WεFix+ | 54.4 | **80.0** | **69.7** | **68.0** | **85.6** |
-| *Given the bias* | | | | | |
-| Orth-Cali | 64.8 | 78.3 | 76.7 | 73.3 | 85.2 |
-| PRISM-mini | 53.4 | 73.8 | 74.8 | 67.3 | 84.5 |
-| TIE\* | 58.5 | 74.1 | 67.4 | 66.7 | 84.5 |
-| SITH | 41.1 | 63.1 | 54.1 | 52.8 | 82.6 |
-| TextSpan | 49.2 | 56.4 | 53.9 | 53.1 | 83.6 |
+Worst-group accuracy is the lowest accuracy over the groups defined by class and attribute, such as
+landbirds on water. The benchmark columns show it for each benchmark, averaged over the backbones.
+Bold marks the best result among the methods that are not given the bias.
 
-WεFix raised worst-group accuracy in 23 settings, left it unchanged in two and lowered it in two, by at
-most 1.4 points. WεFix+ raised it in 26 settings and lowered it in one, by 3.4 points.
+| Method | Given the bias | Waterbirds | CelebA | UrbanCars | Mean worst-group | Mean overall |
+|---|:---:|---:|---:|---:|---:|---:|
+| CLIP (unedited) | n/a | 45.4 | 63.8 | 50.4 | 53.2 | 82.3 |
+| B2T | no | 48.8 | 66.0 | 51.5 | 55.4 | 82.1 |
+| DIAL+ | no | 41.4 | 58.3 | 56.7 | 52.1 | 84.0 |
+| RoboShot | no | 44.0 | 61.0 | 41.8 | 48.9 | 81.2 |
+| TTR | no | 51.6 | 39.9 | 52.1 | 47.9 | 77.3 |
+| **WεFix** | no | **54.5** | 79.0 | 66.7 | 66.7 | 85.0 |
+| **WεFix+** | no | 54.4 | **80.0** | **69.7** | **68.0** | **85.6** |
+| Orth-Cali | yes | 64.8 | 78.3 | 76.7 | 73.3 | 85.2 |
+| PRISM-mini | yes | 53.4 | 73.8 | 74.8 | 67.3 | 84.5 |
+| TIE\* | yes | 58.5 | 74.1 | 67.4 | 66.7 | 84.5 |
+| SITH | yes | 41.1 | 63.1 | 54.1 | 52.8 | 82.6 |
+| TextSpan | yes | 49.2 | 56.4 | 53.9 | 53.1 | 83.6 |
+
+Of the 27 settings, WεFix raised worst-group accuracy in 23, left it unchanged in two and lowered it in
+two, by at most 1.4 points. WεFix+ raised it in 26 and lowered it in one, by 3.4 points.
 
 We also reused the CelebA edit, unchanged, for face retrieval with two backbones and three image
 pools. WεFix+ lowered the gender skew (KL@500) of the results in all six cases.
 
-## Installation
+## Quick start
 
-WεFix needs Python 3.12 or later and a CUDA GPU. We ran the paper's experiments on NVIDIA A100 GPUs.
+**1. Install.** You need Python 3.12 or later and a CUDA GPU. If your GPU driver is old, first install
+the [PyTorch build for your CUDA version][pytorch].
 
 ```bash
 git clone https://github.com/MatteoMorellini/WeFix.git && cd WeFix
 pip install -e .
 ```
 
-- **Exact versions of the paper:** run `pip install -r requirements-paper.txt` before `pip install -e .`.
-- **Older GPU driver:** first install the [PyTorch build for your CUDA version][pytorch].
-- **OpenCLIP:** keep it below version 4, which changed the attention layers that WεFix edits.
-
-## Weights
-
-Download `WeFix_weights.tar.gz` from [Google Drive][weights] and unpack it as `artifacts/`:
+**2. Get the weights.** Download `WeFix_weights.tar.gz` (402 MB) from [Google Drive][weights] into the
+repository folder and unpack it:
 
 ```bash
 mkdir -p artifacts && tar -xzf WeFix_weights.tar.gz -C artifacts --strip-components=1
 ```
 
-The archive (402 MB) holds the LoRA adapters of the fine-tuned CelebA and UrbanCars models, the LLM
-descriptions, the directions found by WεFix, the averages used by the edit and the inputs of the
-comparison methods. OpenCLIP downloads the pretrained CLIP weights.
-
-Most files can also be recomputed: `wefix` skips a stage whose output is in `artifacts/` and runs it
-otherwise. [docs/REPRODUCE.md](docs/REPRODUCE.md) lists the exceptions.
-
-## Data
-
-Download Waterbirds and CelebA:
+**3. See the shortcut.** This reads the words that WεFix selected for the paper from the archive. It
+needs no dataset, GPU or CLIP download:
 
 ```bash
-bash scripts/download_data.sh waterbirds celeba
+wefix explain words --benchmark waterbirds --backbone ViT-L-14/laion2b_s32b_b82k
 ```
 
-UrbanCars has no public copy, so you generate it with its authors' code. [docs/DATA.md](docs/DATA.md)
-explains how.
+It writes all words to `results/waterbirds_ViT-L-14_laion2b_s32b_b82k/analysis/words.json`. The first
+five for WεFix are:
 
-## Quick start
+| Class | Words |
+|---|---|
+| waterbird | swimming, flooded, drowning, flooding, sea |
+| landbird | hedge, ivy, trees, tree, shrubs |
 
-Debias a CelebA classifier (ViT-B/32) and evaluate it. With the weights archive this takes about two
-minutes on an A100:
+**4. Remove it.** Download CelebA, then edit and evaluate a hair-color classifier. The second command
+takes about two minutes on an A100:
 
 ```bash
+bash scripts/download_data.sh celeba
 wefix run --benchmark celeba --backbone ViT-B-32/openai
 ```
 
-The command writes metrics, predictions and component scores to `results/celeba_ViT-B-32_openai/`.
+The results go to `results/celeba_ViT-B-32_openai/`. In the paper, worst-group accuracy in this
+setting is 67.2% for CLIP, 85.0% for WεFix and 80.6% for WεFix+.
 
-Save the debiased model as ordinary OpenCLIP weights:
+**5. Use the edited model.** Save it as ordinary OpenCLIP weights:
 
 ```bash
 wefix export --benchmark celeba --backbone ViT-B-32/openai --method wefix
 ```
-
-Load it like any other OpenCLIP model:
 
 ```python
 import open_clip, torch
@@ -146,26 +151,32 @@ model, _, preprocess = open_clip.create_model_and_transforms(
 model.load_state_dict(torch.load("results/celeba_ViT-B-32_openai/wefix_open_clip.pt"))
 ```
 
-See which words name the shortcut:
+<details>
+<summary>Exact package versions and archive contents</summary>
 
-```bash
-wefix explain words --benchmark waterbirds --backbone ViT-L-14/laion2b_s32b_b82k
-```
+- **Exact versions of the paper:** run `pip install -r requirements-paper.txt` before `pip install -e .`.
+- **OpenCLIP:** keep it below version 4, which changed the attention layers that WεFix edits.
+  `pip install -e .` already does this.
+- **Archive:** it holds the LoRA adapters of the fine-tuned CelebA and UrbanCars models, the LLM
+  descriptions, the directions found by WεFix, the averages used by the edit and the inputs of the
+  comparison methods. OpenCLIP downloads the pretrained CLIP weights.
+- **Recomputing:** `wefix` skips a stage whose output is in `artifacts/` and runs it otherwise.
+  [docs/REPRODUCE.md](docs/REPRODUCE.md) lists the exceptions.
 
-## Reproducing the paper
+</details>
 
-Without options, `wefix run` evaluates CLIP, WεFix and WεFix+ in all 27 settings. `wefix report` then
-compares your results with ours:
+## Your own classes
 
-```bash
-wefix run
-wefix report --compare expected/classification.csv
-```
+1. Subclass `BaseBenchmark` in `src/wefix/benchmarks/`. Set `fine_tuned = False` to edit a pretrained CLIP.
+2. Add its name to `BENCHMARK` in `src/wefix/_settings.py` and to the registry in
+   `src/wefix/benchmarks/__init__.py`.
+3. Download the reference images and the word list, which WεFix needs for a new benchmark:
+   `bash scripts/download_data.sh cc3m conceptnet`. The word list needs [uv](https://docs.astral.sh/uv/).
+4. Generate the class descriptions with `wefix describe --benchmark NAME`.
+5. Edit and evaluate with `wefix run --benchmark NAME --backbone ViT-B-32/openai`.
 
-[docs/REPRODUCE.md](docs/REPRODUCE.md) gives the command and running time for each table and figure. It
-also lists the details that the paper abbreviates.
-
-## Repository
+<details>
+<summary>Source layout</summary>
 
 ```
 src/wefix/
@@ -182,12 +193,29 @@ src/wefix/
 └── analysis/      # words, component concepts, images, saliency
 ```
 
-To use WεFix on your own classes:
+</details>
 
-1. Subclass `BaseBenchmark` in `src/wefix/benchmarks/`.
-2. Add its name to `BENCHMARK` in `src/wefix/_settings.py` and to the registry in
-   `src/wefix/benchmarks/__init__.py`.
-3. Generate its descriptions with `wefix describe --benchmark NAME`.
+## Reproducing the paper
+
+The paper uses three datasets. Download two of them:
+
+```bash
+bash scripts/download_data.sh waterbirds celeba
+```
+
+UrbanCars has no public copy, so you generate it with its authors' code. [docs/DATA.md](docs/DATA.md)
+explains how.
+
+Without options, `wefix run` evaluates CLIP, WεFix and WεFix+ in all 27 settings. `wefix report` averages
+the settings found in `results/` and compares them with ours:
+
+```bash
+wefix run
+wefix report --compare expected/classification.csv
+```
+
+[docs/REPRODUCE.md](docs/REPRODUCE.md) gives the command and running time for each table and figure. It
+also lists the details that the paper abbreviates.
 
 ## Citation
 
