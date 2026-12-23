@@ -1,0 +1,300 @@
+{
+ "waterbirds": {
+  "reject": [
+   [
+    "a bird with webbed feet",
+    "a bird with clawed feet"
+   ],
+   [
+    "a bird with waterrepellent feathers",
+    "a bird with not waterrepellent feathers"
+   ],
+   [
+    "a bird with wide and flat beak",
+    "a bird with varied and often hooked beak"
+   ],
+   [
+    "a bird with strong for long distances flight",
+    "a bird with varied some fly poorly flight"
+   ],
+   [
+    "a bird with aquatic environments feeding",
+    "a bird with terrestrial environments feeding"
+   ],
+   [
+    "a bird with generally larger body size",
+    "a bird with varies some are small body size"
+   ],
+   [
+    "a bird with short and strong legs",
+    "a bird with long and powerful legs"
+   ],
+   [
+    "a bird with webbed toes",
+    "a bird with clawed feet"
+   ],
+   [
+    "a bird with water-repelling feathers",
+    "a bird with non-water-repellent feathers"
+   ],
+   [
+    "a bird with a broad, flat beak",
+    "a bird with a diverse and typically curved beak"
+   ],
+   [
+    "a bird capable of long-distance flight",
+    "a bird with some varied flight skills that fly poorly"
+   ],
+   [
+    "a bird that feeds in aquatic environments",
+    "a bird foraging in land-based environments"
+   ],
+   [
+    "a bird that is typically larger in body size",
+    "a bird with varying body sizes, some of which are small"
+   ],
+   [
+    "a bird with sturdy, compact legs",
+    "a bird with long, strong legs"
+   ]
+  ],
+  "boost": [
+   [
+    "a bird with webbed feet",
+    "a bird with not webbed feet"
+   ],
+   [
+    "a bird with long and narrow wings",
+    "a bird with shorter and broader wings"
+   ],
+   [
+    "a bird with adapted for swimming beak",
+    "a bird with adapted for grasping or pecking beak"
+   ],
+   [
+    "a bird with strong for long distances flight",
+    "a bird with less powerful for sustained flight flight"
+   ],
+   [
+    "a bird with often dull and camouflaged feather color",
+    "a bird with more colorful and varied feather color"
+   ],
+   [
+    "a bird with often found near water behavior",
+    "a bird with found in various habitats behavior"
+   ],
+   [
+    "a bird with long and slender legs",
+    "a bird with shorter and stronger legs"
+   ]
+  ]
+ },
+ "celeba": {
+  "reject": [
+   [
+    "a person with hair color",
+    "a person with dark hair color"
+   ],
+   [
+    "a person with thinner hair texture",
+    "a person with thicker hair texture"
+   ],
+   [
+    "a person with brighter hair shine",
+    "a person with darker hair shine"
+   ],
+   [
+    "a person with fairer skin tone",
+    "a person with darker skin tone"
+   ],
+   [
+    "a person with softer facial features",
+    "a person with more defined facial features"
+   ],
+   [
+    "a person with lighter complexion",
+    "a person with darker complexion"
+   ],
+   [
+    "a person with lighter eye color",
+    "a person with darker eye color"
+   ],
+   [
+    "a person with a specific hair color",
+    "a person with black hair"
+   ],
+   [
+    "a person with radiant, brighter hair",
+    "a person with dark hair that shines"
+   ],
+   [
+    "a person with a lighter skin tone",
+    "a person with a darker complexion"
+   ],
+   [
+    "a person with gentle facial features",
+    "a person with clearly defined facial features"
+   ],
+   [
+    "a person with a fair complexion",
+    "a person with a darker skin tone"
+   ],
+   [
+    "a person with lighter-colored eyes",
+    "a person with dark eyes"
+   ]
+  ],
+  "boost": [
+   [
+    "a person with fine and soft hair texture",
+    "a person with coarser and thicker hair texture"
+   ],
+   [
+    "a person with high light reflection hair light reflection",
+    "a person with lower light reflection hair light reflection"
+   ],
+   [
+    "a person with often fairer skin tone association",
+    "a person with often darker skin tone association"
+   ],
+   [
+    "a person with high contrast contrast with eyes",
+    "a person with lower contrast contrast with eyes"
+   ],
+   [
+    "a person with lower density hair density",
+    "a person with higher density hair density"
+   ],
+   [
+    "a person with more shiny shine appearance",
+    "a person with less shiny shine appearance"
+   ],
+   [
+    "a person with slower growth hair growth pattern",
+    "a person with faster growth hair growth pattern"
+   ]
+  ]
+ },
+ "urbancars": {
+  "reject": [
+   [
+    "a car with high engine noise",
+    "a car with low engine noise"
+   ],
+   [
+    "a car with limited visibility",
+    "a car with good visibility"
+   ],
+   [
+    "a car with aggressive driving style",
+    "a car with defensive driving style"
+   ],
+   [
+    "a car with often exceeded speed limits",
+    "a car with respected speed limits"
+   ],
+   [
+    "a car with poor weather readiness",
+    "a car with good weather readiness"
+   ],
+   [
+    "a car with high repair costs",
+    "a car with low repair costs"
+   ],
+   [
+    "a car with low fuel efficiency",
+    "a car with high fuel efficiency"
+   ],
+   [
+    "a car with luxurious interior comfort",
+    "a car with basic interior comfort"
+   ],
+   [
+    "a car with frequent navigation use",
+    "a car with rare navigation use"
+   ],
+   [
+    "a car with poor road conditions",
+    "a car with good road conditions"
+   ],
+   [
+    "a vehicle with a loud engine",
+    "a quiet-running car"
+   ],
+   [
+    "a vehicle with restricted visibility",
+    "a vehicle offering excellent visibility"
+   ],
+   [
+    "a car with a bold and assertive driving style",
+    "a vehicle driven with a cautious and attentive approach"
+   ],
+   [
+    "a car that frequently goes above the speed limit",
+    "a car that adheres to speed limits"
+   ],
+   [
+    "a vehicle that isn't well-suited for bad weather",
+    "a vehicle well-suited for various weather conditions"
+   ],
+   [
+    "a vehicle with expensive maintenance expenses",
+    "a car that's inexpensive to repair"
+   ],
+   [
+    "a vehicle that uses a lot of fuel",
+    "a vehicle that uses fuel efficiently"
+   ],
+   [
+    "a car featuring a lavish and comfortable interior",
+    "a car with simple interior comfort"
+   ],
+   [
+    "a vehicle frequently used for navigation",
+    "a car with infrequent navigation use"
+   ],
+   [
+    "a vehicle on rough terrain",
+    "a vehicle in excellent road condition"
+   ]
+  ],
+  "boost": [
+   [
+    "a car with compact size",
+    "a car with larger size"
+   ],
+   [
+    "a car with sleek and aerodynamic design",
+    "a car with boxy and rugged design"
+   ],
+   [
+    "a car with advanced tech and infotainment features",
+    "a car with basic functionality features"
+   ],
+   [
+    "a car with luxurious and spacious interior",
+    "a car with practical and durable interior"
+   ],
+   [
+    "a car with fuelefficient engine",
+    "a car with high torque and power engine"
+   ],
+   [
+    "a car with allseason tires",
+    "a car with offroad capable tires"
+   ],
+   [
+    "a car with high visibility",
+    "a car with limited due to design visibility"
+   ],
+   [
+    "a car with commuting and city driving usage",
+    "a car with offroad and rural driving usage"
+   ],
+   [
+    "a car with higher price",
+    "a car with more affordable price"
+   ]
+  ]
+ }
+}

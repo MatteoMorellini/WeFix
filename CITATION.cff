@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "What, Where, Why: Explainable Weight-Space Debiasing of Vision-Language Models"
+type: article
+authors:
+  - {given-names: Matteo, family-names: Morellini}
+  - {given-names: Francesco, family-names: Gentile}
+  - {given-names: Davide, family-names: Talon}
+  - {given-names: Elisa, family-names: Ricci}
+  - {given-names: Lorenzo, family-names: Vaquero}
+year: 2026
+url: "https://matteomorellini.github.io/WeFix"
+license: MIT

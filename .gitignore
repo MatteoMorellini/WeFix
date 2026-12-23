@@ -1,0 +1,20 @@
+# Data, weights and outputs
+/data/
+/artifacts/
+/results/
+/WeFix-weights/
+*.pt
+*.tar.gz
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+
+# Editors and systems
+.idea/
+.vscode/
+.DS_Store
