@@ -181,7 +181,6 @@ main,textspan,urbancars,ViT-L-14/datacomp_xl_s13b_b90k,82.4000,93.4000
 main,textspan,urbancars,ViT-L-14/laion2b_s32b_b82k,88.0000,95.0000
 main,textspan,waterbirds,ViT-L-14/datacomp_xl_s13b_b90k,29.5950,83.1722
 main,textspan,waterbirds,ViT-B-16/laion2b_s34b_b88k,50.7788,85.0017
-main,textspan,waterbirds,ViT-L-14-quickgelu/dfn2b,40.8100,79.5305
 main,textspan,waterbirds,ViT-B-16/datacomp_xl_s13b_b90k,54.3614,86.0545
 main,textspan,waterbirds,ViT-B-32/openai,64.6417,79.0473
 main,textspan,waterbirds,ViT-B-32/datacomp_xl_s13b_b90k,52.0249,82.1540

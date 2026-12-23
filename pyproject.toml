@@ -26,7 +26,9 @@ dependencies = [
 wefix = "wefix._cli:main"
 
 [project.urls]
-Homepage = "https://matteomorellini.github.io/WeFix"
+Homepage = "https://matteomorellini.github.io/research/wefix/"
+Paper = "https://arxiv.org/abs/2612.18990"
+Repository = "https://github.com/MatteoMorellini/WeFix"
 
 [build-system]
 requires = ["hatchling>=1.26"]
